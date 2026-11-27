@@ -221,3 +221,15 @@ cXor("scala", 267)
 cXor("José", 2)
 // res4: scala.util.Try[String] = Failure(java.lang.Exception: Hay caracteres no soportados)
 ```
+**¿Por que el m ´ etodo XOR es su propia funci ´ on inversa utilizando el mismo operador ^, mientras que el Cesar requiere invertir el signo de la clave?**
+XOR cumple que ```k ^ k = 0 y a ^ 0 = a```, así que ```(a ^ k) ^ k = a```. Aplicar la misma función con la misma clave deshace el cifrado.
+
+El César usa suma (letra + k), y la suma no se deshace sumando lo mismo, sino restando. Por eso se descifra con -k.
+
+**• ¿Que ventajas ofrece el uso de ´ map sobre un bucle for tradicional en este contexto?**
+
+```map``` es mejor que un for porque no usa estado mutable: en lugar de modificar un var en cada vuelta, crea un texto nuevo sin alterar el original, evitando efectos colaterales. Además es más corto, ya que ```texto.map(c => (c ^ k).toChar)``` reemplaza un bucle de varias líneas con índices y variables. Por ser una función de orden superior, también se combina con otras funciones como filter, find o forall sin necesidad de variables intermedias.
+
+**¿Como ayuda el tipado estatico a prevenir errores al pasar funciones como argumentos?**
+El tipado estático ayuda a prevenir errores porque el compilador revisa los tipos de las funciones que se pasan como argumento antes de ejecutar el programa.
+
